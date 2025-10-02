@@ -1,0 +1,43 @@
+
+extends layout/layout
+
+block content
+    h1 Add Product
+    form(action="/add" method="POST")
+        div
+            label(for="society") Society:
+            input(type="text" id="society" name="society" required)
+
+        div
+            label(for="qty") Quantity:
+            input(type="number" id="qty" name="qty" min="0" required)
+
+        div
+            label(for="price") Price:
+            input(type="number" id="price" name="price" step="0.01" required)
+
+        div
+            label Size:
+            div
+                label(for="size_h") Height:
+                input(type="number" id="size_h" name="size.h" step="0.01" required)
+            div
+                label(for="size_w") Width:
+                input(type="number" id="size_w" name="size.w" step="0.01" required)
+
+            div
+                label(for="size_uom") Unit:
+                input(type="text" id="size_uom" name="size.uom" required)
+
+        div
+            label(for="year") Year:
+            input(type="number" id="year" name="year" min="1900" max="2100" required)
+
+        div
+            label(for="sale") For Sale:
+            input(type="checkbox" id="sale" name="sale") 
+        div
+            button(type="submit") Add Product
+            
+    br
+    a(href="/") Back to Home

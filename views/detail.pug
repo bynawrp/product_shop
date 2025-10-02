@@ -1,0 +1,15 @@
+extends ./layout/layout
+
+block content
+    if !product
+        h2 Product not found
+    else
+        h2 #{product.society}
+        p Quantity: #{product.qty}
+        p Price: $#{product.price}
+        p Size:  height #{product.size.h}, width #{product.size.w}, unit #{product.size.uom}
+        p Year: #{product.year}
+        p Sale: #{product.sale ? 'Yes' : 'No'}
+
+        a(href=`/modify/${product.id}`) Edit Product
+        a(href="/") Back to Home

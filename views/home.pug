@@ -1,0 +1,14 @@
+extends ./layout/layout
+
+block content
+    h1 Product Shop
+
+    if products.length === 0
+        p No products available.
+    else
+        p Products available: #{products.length}
+        ul
+
+        each product in products
+            li
+                a(href=`/detail/${product.id}`) #{product.society} - #{product.qty}
